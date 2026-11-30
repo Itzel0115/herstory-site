@@ -1,0 +1,12 @@
+@font-face{font-family:'Cormorant Garamond';src:url('../../fonts/cormorant-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Cormorant Fallback';src:local('Georgia Italic'),local('Georgia-Italic'),local('Times New Roman Italic');size-adjust:88%;font-style:italic}
+
+:root{
+  --f-display:'Bahnschrift','Arial Narrow','Helvetica Neue',Arial,sans-serif;
+  --f-label:'Bahnschrift','Segoe UI',Arial,sans-serif;
+  --f-zh-display:'Noto Serif TC','Source Han Serif TC','Songti TC','PMingLiU',serif;
+  --f-zh-sans:'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif;
+  --f-zh-body:'Noto Serif TC','Source Han Serif TC','Songti TC','PMingLiU',serif;
+  --f-en-body:'Sitka Text','Georgia','Times New Roman',serif;
+  --f-voice:'Cormorant Garamond','Cormorant Fallback',Georgia,serif;
+}

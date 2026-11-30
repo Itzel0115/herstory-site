@@ -1,0 +1,7 @@
+@font-face{font-family:'Herstory Nushu Serif';src:url('../fonts/nushu/herstory-nushu-serif-cjk.woff') format('woff');font-weight:400 900;font-style:normal;font-display:swap;
+  unicode-range:U+2150-218F,U+2500-257F,U+2E80-2FFF,U+3000-30FF,U+3400-4DBF,U+4E00-9FFF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF}
+@font-face{font-family:'Herstory Nushu Serif';src:url('../fonts/nushu/herstory-nushu-serif-latin.woff') format('woff');font-weight:400 900;font-style:normal;font-display:swap;
+  unicode-range:U+0000-02FF,U+2000-209F,U+20AC}
+@font-face{font-family:'Herstory Nushu Sans';src:url('../fonts/nushu/herstory-nushu-sans-latin.woff') format('woff');font-weight:400 700;font-style:normal;font-display:swap;
+  unicode-range:U+0000-02FF,U+2000-209F,U+20AC}
+@font-face{font-family:'Herstory Nushu IPA';src:url('../fonts/nushu/herstory-nushu-ipa.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}

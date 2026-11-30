@@ -1,0 +1,80 @@
+.area-words{--wing:#b5322a;--wing-rgb:181,50,42;--wing-deep:#2a100d;--on:#f6ecdc;--fig:246,236,220;--fig-accent:255,206,150}
+.area-art{--wing:#6d2e6b;--wing-rgb:109,46,107;--wing-deep:#211020;--on:#f6ecdc;--fig:246,236,220;--fig-accent:250,196,120}
+.area-life{--wing:#dc9a32;--wing-rgb:178,112,20;--wing-deep:#2b1c08;--on:#211e1a;--fig:33,30,26;--fig-accent:140,36,24}
+.area-world{--wing:#1e6b66;--wing-rgb:30,107,102;--wing-deep:#0b2422;--on:#f6ecdc;--fig:246,236,220;--fig-accent:240,200,120}
+
+.lobby{position:relative;height:calc(100svh - 72px);min-height:640px;max-height:1100px;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+.lobby-title{position:absolute;z-index:3;inset:0 0 auto;padding:6px 3vw 0;margin:0;color:#f6ecdc;pointer-events:none;line-height:1}
+.lobby-mark{display:block;font:400 clamp(64px,17.6vw,262px)/.9 var(--en);letter-spacing:-.045em;text-shadow:0 2px 40px rgba(20,10,5,.22)}
+.lobby-sub{display:block;margin:14px .5vw 0;font-size:clamp(15px,1.4vw,20px);letter-spacing:.24em;text-shadow:0 1px 12px rgba(20,10,5,.4)}
+.wings{counter-reset:wing;flex:1;display:flex;min-height:0;overflow-x:auto;scrollbar-width:none}
+.wing{counter-increment:wing;position:relative;flex:1 1 0;min-width:180px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:0 1.8vw 32px;background:var(--wing);color:var(--on);text-decoration:none;overflow:hidden;transition:flex-grow 1s var(--ease,ease)}
+.wing+.wing{box-shadow:inset 1px 0 0 rgba(20,10,5,.22)}
+.wing:hover,.wing:focus-visible{flex-grow:2}
+.wing:focus-visible{outline:2px solid var(--on);outline-offset:-10px}
+.wing-figure{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wing::before{content:counter(wing,upper-roman);position:relative;z-index:1;font:italic 18px/1 var(--en);opacity:.85}
+.wing>span{position:relative;z-index:1}
+.wing-name{font:400 clamp(26px,2.5vw,42px)/1.05 var(--en);white-space:nowrap}
+.wing-q{font-size:15px;line-height:1.75;max-width:17em}
+.wing-go{align-self:flex-start;margin-top:6px;font-size:13px;letter-spacing:.14em;padding-bottom:3px;border-bottom:1px solid currentColor;transition:padding .5s var(--ease,ease)}
+.wing:hover .wing-go,.wing:focus-visible .wing-go{padding-right:28px}
+@media (prefers-reduced-motion:no-preference){
+  .wing{animation:wing-rise 1.3s var(--ease,ease) both}
+  .wing:nth-child(2){animation-delay:.1s}.wing:nth-child(3){animation-delay:.2s}.wing:nth-child(4){animation-delay:.3s}.wing:nth-child(n+5){animation-delay:.4s}
+}
+@keyframes wing-rise{from{translate:0 100%}}
+
+.category[class*=area-]::before{color:var(--wing)}
+.category[class*=area-] h2::after{background:var(--wing)}
+.category[class*=area-] .index-empty::before{background:var(--wing)}
+.category-go{margin-top:30px}
+.category-go a,.wing-next a{text-decoration:none}
+.category-go a{display:inline-flex;align-items:center;gap:14px;padding:12px 22px;background:var(--wing);color:var(--on);font-size:15px;letter-spacing:.06em;transition:gap .5s var(--ease,ease),filter .3s}
+.category-go a::after{content:'→'}
+.category-go a:hover,.category-go a:focus-visible{gap:26px;filter:brightness(1.08)}
+#her-art .category-go,#her-world .category-go{align-self:flex-end}
+
+body.wing-page{background:var(--wing-deep)}
+.wing-page .masthead{font-size:clamp(60px,15.4vw,226px);color:var(--wing);filter:brightness(1.25)}
+.wing-hero{position:relative;isolation:isolate;min-height:calc(100svh - 72px);max-height:1080px;background:var(--wing);color:var(--on);overflow:hidden}
+.wing-hero .masthead{color:var(--on);filter:none;opacity:.96}
+.wing-hero .opening{top:40%;width:38%}
+.wing-hero .opening h1{white-space:normal;font-size:clamp(28px,3.1vw,46px)}
+.wing-hero .opening-copy{color:var(--on);text-shadow:none;opacity:.9}
+.wing-hero .art-title{color:var(--on);opacity:.8}
+.wing-art{position:absolute;z-index:-1;right:1vw;top:14%;bottom:0;width:54%}
+.wing-art canvas{width:100%;height:100%;display:block}
+.wing-index{background:var(--paper);color:var(--ink);padding:100px 8vw 90px;border-top:6px solid var(--wing)}
+.wing-index h2{font-size:clamp(36px,5vw,72px);line-height:1.2;margin-bottom:24px}
+.wing-index .wing-back{margin-top:34px}
+.wing-next{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.wing-next a{position:relative;display:flex;flex-direction:column;gap:10px;min-height:240px;padding:34px 2.4vw;background:var(--wing);color:var(--on);overflow:hidden;transition:padding .6s var(--ease,ease)}
+.wing-next a span:first-child{font:400 clamp(30px,3vw,46px)/1 var(--en)}
+.wing-next a span+span{font-size:15px;line-height:1.75;max-width:16em}
+.wing-next a::after{content:'→';position:absolute;right:2.4vw;bottom:26px;font-size:22px;transition:translate .6s var(--ease,ease)}
+.wing-next a:hover,.wing-next a:focus-visible{padding-top:24px}
+.wing-next a:hover::after,.wing-next a:focus-visible::after{translate:10px 0}
+.wing-page .sources{background:var(--wing-deep)}
+
+@media(max-width:700px){
+  .lobby{height:auto;max-height:none;min-height:0}
+  .lobby-title{position:relative;padding:22px 6vw 18px;background:var(--ink)}
+  .lobby-mark{font-size:18.6vw}
+  .lobby-sub{font-size:14px;letter-spacing:.16em}
+  .wings{flex-direction:column;overflow:visible}
+  .wing{min-width:0;min-height:260px;justify-content:flex-start;padding:26px 7vw 28px}
+  .wing:hover,.wing:focus-visible{flex-grow:1}
+  .wing-q{max-width:13em}
+  .wing+.wing{box-shadow:inset 0 1px 0 rgba(20,10,5,.22)}
+  @media (prefers-reduced-motion:no-preference){.wing{animation-name:fade-in}}
+  .wing-page .masthead{font-size:15.4vw}
+  .wing-hero{min-height:0;max-height:none;display:flex;flex-direction:column;padding-bottom:10px}
+  .wing-hero .opening{position:relative;left:auto;top:auto;width:auto;padding:24px 7vw 0}
+  .wing-art{position:relative;z-index:0;order:3;right:auto;top:auto;width:100%;height:92vw;max-height:520px}
+  .wing-hero .masthead{order:1}.wing-hero .opening{order:2}
+  .wing-index{padding:60px 7vw}
+  .wing-next a{min-height:170px;padding:26px 7vw}
+  .category-go a{padding:11px 18px}
+  #her-art .category-go,#her-world .category-go{align-self:flex-start}
+}
